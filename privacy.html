@@ -5,9 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chính Sách Bảo Mật (Privacy Policy) — P2C Speak</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Be Vietnam Pro (Tối ưu Tiếng Việt 100%) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -30,11 +34,17 @@
       }
     }
   </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS for Liquid Glass effects -->
+  <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen">
+<body class="bg-slate-50/80 text-slate-900 font-sans antialiased min-h-screen">
   
-  <!-- Navbar -->
-  <header class="border-b border-slate-200/80 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+  <!-- Minimal Sticky Header -->
+  <header class="border-b border-slate-200/80 bg-white/80 backdrop-blur-xl sticky top-0 z-50">
     <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="./index.html" class="flex items-center gap-3 group">
         <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-heading font-black text-sm shadow-sm group-hover:scale-105 transition-transform border border-white/20">
@@ -42,124 +52,395 @@
         </div>
         <span class="font-heading font-bold text-lg text-slate-900">P2C Speak</span>
       </a>
-      <div class="flex items-center gap-4">
-        <a href="https://apps.apple.com/app/id6745837408" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors">
-          App Store (ID: 6745837408)
-        </a>
-        <a href="./index.html" class="text-sm font-medium text-slate-500 hover:text-blue-600 flex items-center gap-1.5 transition-colors">
+
+      <!-- Language Selector Switcher & Back Button -->
+      <div class="flex items-center gap-3">
+        <!-- Language Switcher Pill -->
+        <div class="inline-flex p-1 rounded-2xl bg-slate-100/90 border border-slate-200/80 text-xs font-semibold">
+          <button id="lang-btn-vi" onclick="switchLanguage('vi')" class="px-3 py-1.5 rounded-xl transition-all font-heading font-bold shadow-xs bg-white text-blue-600">
+            🇻🇳 Tiếng Việt
+          </button>
+          <button id="lang-btn-en" onclick="switchLanguage('en')" class="px-3 py-1.5 rounded-xl transition-all font-heading font-medium text-slate-500 hover:text-slate-900">
+            🇬🇧 English
+          </button>
+        </div>
+
+        <a href="./index.html" class="hidden sm:inline-flex text-xs font-medium text-slate-500 hover:text-blue-600 items-center gap-1.5 transition-colors pl-2">
           <span>← Về Trang Chủ</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Content Container -->
-  <main class="max-w-4xl mx-auto px-6 py-12">
-    <div class="bg-white border border-slate-200/80 rounded-3xl p-8 md:p-12 shadow-sm">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        Apple App Store Compliant
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-6 py-10 sm:py-14">
+    <div class="liquid-glass-card bg-white/95 border border-slate-200/80 rounded-3xl p-8 sm:p-12 shadow-sm">
+      
+      <!-- Top Compliance Badge & Switcher Indicator -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-100">
+        <div class="pill-liquid-glass inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-blue-700 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Apple App Store & Google API Compliant
+        </div>
+        <div class="text-xs text-slate-500 font-medium">
+          Apple ID: <strong class="text-slate-800">6745837408</strong>
+        </div>
       </div>
 
-      <h1 class="text-3xl md:text-4xl font-extrabold font-heading text-slate-900 tracking-tight mb-4">Chính Sách Bảo Mật (Privacy Policy)</h1>
-      <p class="text-slate-500 text-sm mb-8 pb-6 border-b border-slate-100">
-        <strong>Ứng dụng:</strong> P2C Speak (P2C Speak IELTS) | <strong>Apple ID:</strong> 6745837408 | <strong>Cập nhật lần cuối:</strong> 28/08/2026 | <strong>Đơn vị phát triển:</strong> P2C IXTeam
-      </p>
-
-      <div class="space-y-8 text-slate-700 leading-relaxed text-sm md:text-base">
-        <!-- Section 1 -->
-        <section>
-          <h2 class="text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">1</span>
-            Giới Thiệu & Cam Kết
-          </h2>
-          <p>
-            Chào mừng bạn đến với <strong>P2C Speak</strong>. Chúng tôi tôn trọng quyền riêng tư của bạn và cam kết bảo vệ dữ liệu cá nhân của người dùng. Chính sách bảo mật này giải thích cách chúng tôi thu thập, sử dụng, lưu trữ và bảo vệ thông tin khi bạn sử dụng ứng dụng di động P2C Speak trên hệ điều hành iOS (Apple App Store).
-          </p>
-        </section>
-
-        <!-- Section 2 -->
-        <section>
-          <h2 class="text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">2</span>
-            Dữ Liệu Chúng Tôi Thu Thập
-          </h2>
-          <ul class="list-disc list-inside space-y-2 text-slate-600 ml-2">
-            <li><strong>Thông tin tài khoản:</strong> Tên hiển thị và địa chỉ email khi bạn đăng nhập qua Google Sign-In nhằm lưu trữ cấu hình cá nhân.</li>
-            <li><strong>Đường dẫn Google Sheet cá nhân:</strong> Ứng dụng chỉ đọc các bảng tính Google Sheets do bạn chủ động liên kết để tải nội dung câu hỏi/câu trả lời phục vụ việc học. Chúng tôi không truy cập vào bất kỳ tệp tin nào khác trong Google Drive của bạn.</li>
-            <li><strong>Dữ liệu Giọng nói & Microphone:</strong> Ứng dụng yêu cầu quyền Microphone khi bạn luyện tập thu âm Speaking. Dữ liệu âm thanh được xử lý theo thời gian thực (real-time) để nhận diện phát âm và hoàn toàn không bị lưu trữ trái phép hay bán cho bên thứ ba.</li>
-            <li><strong>Dữ liệu thiết bị & hiệu năng:</strong> Dữ liệu ẩn danh về sự cố ứng dụng để chúng tôi sửa lỗi và nâng cao chất lượng trải nghiệm.</li>
-          </ul>
-        </section>
-
-        <!-- Section 3 -->
-        <section>
-          <h2 class="text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">3</span>
-            Mục Đích Sử Dụng Dữ Liệu
-          </h2>
-          <p class="mb-2">Chúng tôi sử dụng thông tin thu thập được cho các mục đích hợp pháp sau:</p>
-          <ul class="list-disc list-inside space-y-1 text-slate-600 ml-2">
-            <li>Cung cấp tính năng flashcard luyện phát âm, hiển thị nghĩa từ vựng và câu trả lời mẫu.</li>
-            <li>Đồng bộ hóa danh sách bài học từ Google Sheet mà bạn cung cấp.</li>
-            <li>Tùy biến ngôn ngữ hiển thị (Tiếng Việt / English) và giọng đọc (US / UK).</li>
-            <li>Hỗ trợ người dùng qua kênh liên hệ kỹ thuật khi có yêu cầu.</li>
-          </ul>
-        </section>
-
-        <!-- Section 4 -->
-        <section>
-          <h2 class="text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">4</span>
-            Bảo Mật & Lưu Trữ Dữ Liệu
-          </h2>
-          <p>
-            Dữ liệu cá nhân của bạn được bảo vệ bằng các tiêu chuẩn bảo mật mã hóa SSL/TLS hiện đại. Chúng tôi cam kết <strong>không bao giờ bán, cho thuê hoặc chia sẻ</strong> thông tin cá nhân của bạn cho bất kỳ bên thứ ba nào vì mục đích thương mại hay quảng cáo trái phép.
-          </p>
-        </section>
-
-        <!-- Section 5 -->
-        <section id="section-5">
-          <h2 class="text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">5</span>
-            Quyền Hạn Của Người Dùng & Yêu Cầu Xóa Dữ Liệu (Data Deletion)
-          </h2>
-          <p class="mb-3">
-            Theo chính sách bảo vệ dữ liệu người dùng của Apple App Store, bạn có các quyền sau:
-          </p>
-          <ul class="list-disc list-inside space-y-2 text-slate-600 ml-2">
-            <li>Truy cập, sửa đổi hoặc ngắt kết nối đường dẫn Google Sheet bất kỳ lúc nào trong ứng dụng.</li>
-            <li>Tắt quyền truy cập Microphone trong phần Cài đặt của iPhone/iPad.</li>
-            <li>
-              <strong>Yêu cầu xóa toàn bộ tài khoản và dữ liệu liên quan:</strong> Vui lòng gửi email trực tiếp đến hòm thư hỗ trợ chính thức: <a href="mailto:p2c.ixteam@gmail.com" class="text-blue-600 font-semibold hover:underline">p2c.ixteam@gmail.com</a> với tiêu đề <em>"Yêu cầu xóa dữ liệu tài khoản P2C Speak"</em>. Yêu cầu của bạn sẽ được đội ngũ kỹ thuật xử lý và xóa vĩnh viễn trong vòng <strong>48 giờ làm việc</strong>.
-            </li>
-          </ul>
-        </section>
-
-        <!-- Section 6 -->
-        <section>
-          <h2 class="text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">6</span>
-            Thông Tin Liên Hệ Đơn Vị Phát Triển
-          </h2>
-          <p class="mb-4">
-            Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc khiếu nại nào liên quan đến Chính Sách Bảo Mật này, vui lòng liên hệ với chúng tôi:
-          </p>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm space-y-1">
+      <!-- =========================================================================
+           1. TIẾNG VIỆT (MẶC ĐỊNH - DEFAULT)
+           ========================================================================= -->
+      <div id="policy-vi" class="space-y-8">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 tracking-tight mb-2">
+            Chính Sách Bảo Mật (Privacy Policy)
+          </h1>
+          <div class="flex flex-wrap gap-y-1 gap-x-4 text-xs sm:text-sm text-slate-500 pt-2">
+            <p><strong>Ứng dụng:</strong> P2C Speak (P2C Speak IELTS)</p>
+            <p><strong>Apple ID:</strong> 6745837408</p>
             <p><strong>Đơn vị phát triển:</strong> P2C IXTeam</p>
-            <p><strong>Email hỗ trợ:</strong> <a href="mailto:p2c.ixteam@gmail.com" class="text-blue-600 font-semibold hover:underline">p2c.ixteam@gmail.com</a></p>
-            <p><strong>Link ứng dụng trên App Store:</strong> <a href="https://apps.apple.com/app/id6745837408" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">apps.apple.com/app/id6745837408</a></p>
-            <p><strong>Trang chủ dự án:</strong> <a href="./index.html" class="text-blue-600 hover:underline">P2C Speak Official Landing Page</a></p>
+            <p><strong>Cập nhật lần cuối:</strong> 28/08/2026</p>
           </div>
-        </section>
+        </div>
+
+        <div class="space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
+          
+          <!-- Section 1 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">1</span>
+              Giới Thiệu & Cam Kết
+            </h2>
+            <p>
+              Chào mừng bạn đến với <strong>P2C Speak</strong>. Chúng tôi tôn trọng quyền riêng tư của bạn và cam kết bảo vệ dữ liệu cá nhân của người dùng.
+            </p>
+            <p class="mt-2">
+              Chính sách bảo mật này giải thích cách chúng tôi thu thập, sử dụng, lưu trữ và bảo vệ thông tin khi bạn sử dụng ứng dụng di động <strong>P2C Speak</strong> trên hệ điều hành iOS (phát hành qua Apple App Store). Bằng việc tải về, cài đặt và sử dụng ứng dụng, bạn đồng ý với các điều khoản được nêu trong chính sách này.
+            </p>
+          </section>
+
+          <!-- Section 2 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">2</span>
+              Dữ Liệu Chúng Tôi Thu Thập & Cách Thu Thập
+            </h2>
+            <p class="mb-3">Chúng tôi chỉ thu thập các dữ liệu tối thiểu cần thiết để phục vụ trải nghiệm học tập của bạn:</p>
+            <ul class="space-y-2.5 text-slate-600 text-sm">
+              <li class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <strong class="text-slate-900">Thông tin tài khoản (Google Sign-In):</strong> Khi bạn chọn đăng nhập bằng tài khoản Google, chúng tôi thu thập tên hiển thị, địa chỉ email và ảnh đại diện công khai nhằm mục đích xác thực, quản lý phiên đăng nhập và đồng bộ hóa cài đặt cá nhân.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <strong class="text-slate-900">Dữ liệu Google Sheets (Chỉ đọc - Read-only):</strong> Ứng dụng chỉ truy cập các tệp Google Sheets cụ thể do chính bạn chủ động cung cấp đường dẫn/liên kết để tải danh sách câu hỏi, câu trả lời mẫu và nội dung bài học. Chúng tôi <strong>không</strong> yêu cầu và <strong>không</strong> truy cập vào bất kỳ tệp tin hay thư mục nào khác trong Google Drive của bạn.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <strong class="text-slate-900">Dữ liệu Giọng nói & Quyền Microphone:</strong> Ứng dụng yêu cầu cấp quyền truy cập Microphone khi bạn sử dụng tính năng luyện tập phát âm (Speaking Practice) và thu âm. Dữ liệu âm thanh được xử lý theo thời gian thực (real-time) để nhận diện, chấm điểm phát âm. Chúng tôi <strong>không</strong> bí mật ghi âm khi bạn không sử dụng tính năng và <strong>không</strong> bán dữ liệu giọng nói cho bất kỳ bên thứ ba nào.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <strong class="text-slate-900">Dữ liệu chẩn đoán & Hiệu năng ứng dụng (ẩn danh):</strong> Thông tin kỹ thuật như phiên bản hệ điều hành, dòng thiết bị và báo cáo lỗi (crash reports) không định danh nhằm giúp đội ngũ kỹ thuật nâng cao độ ổn định của ứng dụng.
+              </li>
+            </ul>
+          </section>
+
+          <!-- Section 3 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">3</span>
+              Mục Đích Sử Dụng Dữ Liệu
+            </h2>
+            <p class="mb-2">Dữ liệu thu thập được sử dụng cho các mục đích hợp pháp sau:</p>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-600 text-sm ml-1">
+              <li>Cung cấp tính năng flashcard luyện phát âm, hiển thị nghĩa từ vựng, câu hỏi và câu trả lời mẫu.</li>
+              <li>Đồng bộ hóa và hiển thị danh sách bài học từ nguồn Google Sheet do bạn liên kết.</li>
+              <li>Lưu trữ và cá nhân hóa cài đặt giọng đọc (US / UK), tốc độ đọc và ngôn ngữ hiển thị giao diện.</li>
+              <li>Cải thiện hiệu năng, sửa lỗi kỹ thuật và hỗ trợ người dùng khi có yêu cầu.</li>
+            </ul>
+          </section>
+
+          <!-- Section 4 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">4</span>
+              Chia Sẻ & Lưu Trữ Dữ Liệu
+            </h2>
+            <ul class="space-y-2 text-slate-600 text-sm">
+              <li>• <strong>Không chia sẻ vì mục đích thương mại:</strong> Chúng tôi cam kết <strong>không bao giờ</strong> bán, trao đổi hoặc cho thuê thông tin cá nhân của bạn cho bất kỳ bên thứ ba nào vì mục đích quảng cáo hoặc tiếp thị.</li>
+              <li>• <strong>Dịch vụ của bên thứ ba:</strong> Ứng dụng sử dụng các dịch vụ hạ tầng chuẩn bảo mật cao bao gồm Google APIs (Google Sign-In, Google Sheets API) và Apple Frameworks. Việc sử dụng dữ liệu nhận được từ Google APIs luôn tuân thủ <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Google API Services User Data Policy</a>, bao gồm các yêu cầu về Sử Dụng Giới Hạn (Limited Use).</li>
+              <li>• <strong>Bảo mật:</strong> Mọi luồng dữ liệu truyền tải đều được mã hóa bằng giao thức bảo mật tiêu chuẩn ngành (HTTPS / SSL / TLS).</li>
+            </ul>
+          </section>
+
+          <!-- Section 5 -->
+          <section id="section-5">
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">5</span>
+              Quyền Hạn Của Người Dùng & Yêu Cầu Xóa Dữ Liệu (Data Deletion)
+            </h2>
+            <p class="mb-3">
+              Tuân thủ nghiêm ngặt Hướng dẫn Đánh giá của Apple App Store (Guideline 5.1.1), bạn có toàn quyền kiểm soát dữ liệu của mình:
+            </p>
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                <strong>1. Quản lý quyền và liên kết:</strong> Bạn có thể bật/tắt quyền Microphone bất kỳ lúc nào trong mục <code>Cài đặt > P2C Speak</code> trên thiết bị iOS, hoặc ngắt liên kết Google Sheet trực tiếp trong ứng dụng.
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                <strong>2. Tự xóa tài khoản trực tiếp trong ứng dụng (In-App Deletion):</strong> Bạn có thể vào mục <strong>Cài đặt (Settings) > Tài khoản (Account) > Xóa tài khoản (Delete Account)</strong> để xóa vĩnh viễn tài khoản và toàn bộ dữ liệu cấu hình liên quan.
+              </div>
+              <div class="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-100">
+                <strong>3. Yêu cầu xóa dữ liệu qua Email:</strong> Bạn cũng có thể gửi yêu cầu xóa tài khoản qua email hỗ trợ chính thức:
+                <div class="mt-1.5 pl-2 border-l-2 border-blue-500 space-y-0.5 text-xs text-slate-700">
+                  <p>• Email nhận yêu cầu: <a href="mailto:p2c.ixteam@gmail.com" class="text-blue-600 font-bold hover:underline">p2c.ixteam@gmail.com</a></p>
+                  <p>• Tiêu đề email: <em>"Yêu cầu xóa dữ liệu tài khoản P2C Speak"</em></p>
+                  <p>• Thời gian xử lý: Toàn bộ dữ liệu tài khoản của bạn sẽ được xóa vĩnh viễn khỏi hệ thống trong vòng <strong>48 giờ làm việc</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 6 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">6</span>
+              Quyền Riêng Tư Của Trẻ Em (Children's Privacy)
+            </h2>
+            <p class="text-sm">
+              Ứng dụng P2C Speak không hướng tới đối tượng trẻ em dưới 13 tuổi mà không có sự giám sát của phụ huynh/người giám hộ. Chúng tôi không chủ động thu thập thông tin nhận dạng cá nhân từ trẻ em dưới 13 tuổi. Nếu phát hiện trường hợp thu thập vô tình, chúng tôi sẽ tiến hành xóa dữ liệu đó ngay lập tức.
+            </p>
+          </section>
+
+          <!-- Section 7 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">7</span>
+              Thay Đổi Chính Sách Bảo Mật
+            </h2>
+            <p class="text-sm">
+              Chúng tôi có thể cập nhật Chính Sách Bảo Mật này theo thời gian để phản ánh các thay đổi về tính năng hoặc quy định pháp lý. Các thay đổi sẽ có hiệu lực ngay khi được đăng tải trên trang này kèm ngày cập nhật mới nhất.
+            </p>
+          </section>
+
+          <!-- Section 8 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">8</span>
+              Thông Tin Liên Hệ
+            </h2>
+            <p class="text-sm mb-3">
+              Nếu bạn có bất kỳ câu hỏi, đóng góp hoặc khiếu nại nào liên quan đến Chính Sách Bảo Mật này, vui lòng liên hệ với chúng tôi:
+            </p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1.5">
+              <p>• <strong>Đơn vị phát triển:</strong> P2C IXTeam</p>
+              <p>• <strong>Email hỗ trợ kỹ thuật:</strong> <a href="mailto:p2c.ixteam@gmail.com" class="text-blue-600 font-semibold hover:underline">p2c.ixteam@gmail.com</a></p>
+              <p>• <strong>Trang ứng dụng trên App Store:</strong> <a href="https://apps.apple.com/app/id6745837408" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">apps.apple.com/app/id6745837408</a></p>
+              <p>• <strong>Website / Trang hỗ trợ chính thức:</strong> <a href="https://quyen1102.github.io/p2c-speaker-web-intro-app/" class="text-blue-600 hover:underline">quyen1102.github.io/p2c-speaker-web-intro-app/</a></p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- =========================================================================
+           2. ENGLISH (LANG: EN)
+           ========================================================================= -->
+      <div id="policy-en" class="hidden space-y-8">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 tracking-tight mb-2">
+            Privacy Policy
+          </h1>
+          <div class="flex flex-wrap gap-y-1 gap-x-4 text-xs sm:text-sm text-slate-500 pt-2">
+            <p><strong>Application:</strong> P2C Speak (P2C Speak IELTS)</p>
+            <p><strong>Apple ID:</strong> 6745837408</p>
+            <p><strong>Developer:</strong> P2C IXTeam</p>
+            <p><strong>Effective Date / Last Updated:</strong> August 28, 2026</p>
+          </div>
+        </div>
+
+        <div class="space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
+          
+          <!-- Section 1 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">1</span>
+              Introduction & Commitment
+            </h2>
+            <p>
+              Welcome to <strong>P2C Speak</strong>. We respect your privacy and are committed to protecting your personal data.
+            </p>
+            <p class="mt-2">
+              This Privacy Policy explains how we collect, use, store, and protect your information when you use the <strong>P2C Speak</strong> iOS mobile application distributed via the Apple App Store. By using our application, you agree to the collection and use of information in accordance with this policy.
+            </p>
+          </section>
+
+          <!-- Section 2 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">2</span>
+              Information We Collect and How We Collect It
+            </h2>
+            <p class="mb-3">We collect only the minimum necessary data required to provide and improve your learning experience:</p>
+            <ul class="space-y-2.5 text-slate-600 text-sm">
+              <li class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <strong class="text-slate-900">Account Information (Google Sign-In):</strong> When you sign in using Google, we collect your name, email address, and profile picture to authenticate your identity, manage login sessions, and save user preferences.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <strong class="text-slate-900">Google Sheets Data (Read-Only):</strong> The app accesses only the specific Google Sheets that you explicitly provide to load study content, flashcards, questions, and sample answers. We <strong>do not</strong> access or inspect any other files or folders in your Google Drive.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <strong class="text-slate-900">Microphone & Voice Data:</strong> The app requests Microphone access when you practice speaking and recording. Voice data is processed in real time for pronunciation scoring and speech evaluation. We <strong>do not</strong> record audio in the background or sell your audio data to any third party.
+              </li>
+              <li class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <strong class="text-slate-900">Diagnostics & Performance Data:</strong> Anonymous technical data (such as crash logs and OS version) is collected to monitor app stability and fix technical issues.
+              </li>
+            </ul>
+          </section>
+
+          <!-- Section 3 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">3</span>
+              Purpose of Data Processing
+            </h2>
+            <p class="mb-2">We use the collected information for the following legitimate purposes:</p>
+            <ul class="list-disc list-inside space-y-1.5 text-slate-600 text-sm ml-1">
+              <li>Providing pronunciation practice, vocabulary flashcards, and model answer displays.</li>
+              <li>Synchronizing study lists from your linked Google Sheets.</li>
+              <li>Remembering user preferences such as speech accent (US/UK), playback speed, and interface language.</li>
+              <li>Providing technical support and resolving user inquiries.</li>
+            </ul>
+          </section>
+
+          <!-- Section 4 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">4</span>
+              Data Sharing and Security
+            </h2>
+            <ul class="space-y-2 text-slate-600 text-sm">
+              <li>• <strong>No Commercial Data Sale:</strong> We will <strong>never</strong> sell, rent, or trade your personal information to third parties for marketing or advertising purposes.</li>
+              <li>• <strong>Third-Party Services & Google API Compliance:</strong> Our app uses Google Sign-In and Google Sheets API. P2C Speak's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+              <li>• <strong>Data Security:</strong> All communications between the app and external services are encrypted using industry-standard SSL/TLS (HTTPS) encryption protocols.</li>
+            </ul>
+          </section>
+
+          <!-- Section 5 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">5</span>
+              User Rights and Data Deletion (App Store Compliance)
+            </h2>
+            <p class="mb-3">
+              In full compliance with Apple App Store Review Guideline 5.1.1, you have full control over your data:
+            </p>
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                <strong>1. Permissions Control:</strong> You can revoke Microphone access at any time via <code>iOS Settings > P2C Speak</code> or disconnect your Google Sheet within the app.
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                <strong>2. In-App Account Deletion:</strong> You can delete your account and all associated personal data directly within the app by navigating to <strong>Settings > Account > Delete Account</strong>.
+              </div>
+              <div class="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-100">
+                <strong>3. Deletion Request via Email:</strong> You may also request complete data deletion by contacting our support team:
+                <div class="mt-1.5 pl-2 border-l-2 border-blue-500 space-y-0.5 text-xs text-slate-700">
+                  <p>• Support Email: <a href="mailto:p2c.ixteam@gmail.com" class="text-blue-600 font-bold hover:underline">p2c.ixteam@gmail.com</a></p>
+                  <p>• Subject: <em>Account Data Deletion Request - P2C Speak</em></p>
+                  <p>• Processing Time: All associated account data will be permanently deleted within <strong>48 business hours</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 6 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">6</span>
+              Children's Privacy
+            </h2>
+            <p class="text-sm">
+              P2C Speak does not knowingly collect personally identifiable information from children under the age of 13 without verifiable parental consent. If we become aware that personal data of a child under 13 has been collected without parental consent, we will promptly delete such information.
+            </p>
+          </section>
+
+          <!-- Section 7 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">7</span>
+              Changes to This Privacy Policy
+            </h2>
+            <p class="text-sm">
+              We may update our Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.
+            </p>
+          </section>
+
+          <!-- Section 8 -->
+          <section>
+            <h2 class="text-lg sm:text-xl font-bold font-heading text-slate-900 mb-3 flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 text-xs flex items-center justify-center font-bold font-heading">8</span>
+              Contact Us
+            </h2>
+            <p class="text-sm mb-3">
+              If you have questions or suggestions about our Privacy Policy, please contact us at:
+            </p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1.5">
+              <p>• <strong>Developer:</strong> P2C IXTeam</p>
+              <p>• <strong>Support Email:</strong> <a href="mailto:p2c.ixteam@gmail.com" class="text-blue-600 font-semibold hover:underline">p2c.ixteam@gmail.com</a></p>
+              <p>• <strong>App Store Link:</strong> <a href="https://apps.apple.com/app/id6745837408" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">apps.apple.com/app/id6745837408</a></p>
+              <p>• <strong>Official Website / Support URL:</strong> <a href="https://quyen1102.github.io/p2c-speaker-web-intro-app/" class="text-blue-600 hover:underline">quyen1102.github.io/p2c-speaker-web-intro-app/</a></p>
+            </div>
+          </section>
+
+        </div>
       </div>
 
       <!-- Footer Note -->
-      <div class="mt-12 pt-8 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-        <div>© 2026 P2C Speak. All rights reserved.</div>
-        <a href="./index.html" class="text-blue-600 hover:underline font-semibold">← Quay lại trang chủ</a>
+      <div class="mt-12 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>© 2026 <strong>P2C Speak</strong>. All rights reserved.</div>
+        <a href="./index.html" class="text-blue-600 hover:underline font-semibold">← Quay lại trang chủ (Back to Home)</a>
       </div>
+
     </div>
   </main>
+
+  <!-- Language Switcher Script -->
+  <script>
+    function switchLanguage(lang) {
+      const viContent = document.getElementById('policy-vi');
+      const enContent = document.getElementById('policy-en');
+      const btnVi = document.getElementById('lang-btn-vi');
+      const btnEn = document.getElementById('lang-btn-en');
+
+      if (lang === 'en') {
+        viContent.classList.add('hidden');
+        enContent.classList.remove('hidden');
+        
+        btnEn.className = 'px-3 py-1.5 rounded-xl transition-all font-heading font-bold shadow-xs bg-white text-blue-600';
+        btnVi.className = 'px-3 py-1.5 rounded-xl transition-all font-heading font-medium text-slate-500 hover:text-slate-900';
+        document.title = 'Privacy Policy — P2C Speak';
+        window.location.hash = 'en';
+      } else {
+        enContent.classList.add('hidden');
+        viContent.classList.remove('hidden');
+        
+        btnVi.className = 'px-3 py-1.5 rounded-xl transition-all font-heading font-bold shadow-xs bg-white text-blue-600';
+        btnEn.className = 'px-3 py-1.5 rounded-xl transition-all font-heading font-medium text-slate-500 hover:text-slate-900';
+        document.title = 'Chính Sách Bảo Mật (Privacy Policy) — P2C Speak';
+        if (window.location.hash === '#en') {
+          history.pushState("", document.title, window.location.pathname + window.location.search);
+        }
+      }
+    }
+
+    // Auto-check URL hash or parameter
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const langParam = urlParams.get('lang');
+      const hash = window.location.hash;
+
+      if (langParam === 'en' || hash === '#en') {
+        switchLanguage('en');
+      } else {
+        switchLanguage('vi'); // Mặc định Tiếng Việt
+      }
+    });
+  </script>
 </body>
 </html>
