@@ -1,0 +1,221 @@
+/* P2C Speak — Apple Minimalist & Liquid Glass Design System (100% Light Mode & Vietnamese Typography Optimized) */
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-tertiary: #F1F5F9;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --brand-blue: #2A67F4;
+  --brand-blue-hover: #1D53D8;
+  --brand-blue-light: #EFF6FF;
+  --accent-green: #10B981;
+  --accent-green-light: #ECFDF5;
+  --card-border: #E2E8F0;
+  --card-border-hover: #CBD5E1;
+  --shadow-subtle: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 20px 30px -10px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Subtle background aurora light meshes */
+.ambient-glow-blue {
+  background: radial-gradient(circle, rgba(42, 103, 244, 0.07) 0%, rgba(42, 103, 244, 0) 70%);
+}
+
+.ambient-glow-green {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.07) 0%, rgba(16, 185, 129, 0) 70%);
+}
+
+/* ==========================================================================
+   LIQUID GLASS COMPONENTS & BUTTONS
+   ========================================================================== */
+
+/* Liquid Glass Card Surface */
+.liquid-glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.04), 
+              inset 0 1px 1px 0 rgba(255, 255, 255, 0.9), 
+              inset 0 -1px 1px 0 rgba(0, 0, 0, 0.02);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(42, 103, 244, 0.25);
+  box-shadow: 0 16px 36px -4px rgba(42, 103, 244, 0.08), 
+              inset 0 1px 2px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+}
+
+/* Liquid Glass Primary Button (Luminous Blue Gradient with Specular Sheen) */
+.btn-liquid-primary {
+  background: linear-gradient(135deg, #2a67f4 0%, #3730a3 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 25px -4px rgba(42, 103, 244, 0.35), 
+              inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.6), 
+              inset 0 -1px 2px 0 rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-liquid-primary:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #4338ca 100%);
+  box-shadow: 0 16px 32px -4px rgba(42, 103, 244, 0.45), 
+              inset 0 1px 2px 0 rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px) scale(1.015);
+}
+
+.btn-liquid-primary:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: 0 6px 16px -2px rgba(42, 103, 244, 0.3);
+}
+
+/* Liquid Glass Secondary / Store Button (Frosted Translucent with Glass Reflection) */
+.btn-liquid-glass {
+  background: rgba(255, 255, 255, 0.75);
+  color: #0F172A;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: 0 4px 16px 0 rgba(15, 23, 42, 0.04), 
+              inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), 
+              inset 0 -1px 1px 0 rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-liquid-glass:hover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(42, 103, 244, 0.45);
+  color: #2A67F4;
+  box-shadow: 0 12px 28px -4px rgba(42, 103, 244, 0.12), 
+              inset 0 1px 2px 0 rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+}
+
+.btn-liquid-glass:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Liquid Glass Pill Badge */
+.pill-liquid-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Photoreal iPhone 16 Pro Device Mockup Frame (Tỉ lệ 977 x 1999) */
+.device-phone-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  aspect-ratio: 977 / 1999;
+  filter: drop-shadow(0 25px 35px rgba(15, 23, 42, 0.12));
+}
+
+@media (min-width: 768px) {
+  .device-phone-wrapper {
+    max-width: 340px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .device-phone-wrapper {
+    max-width: 360px;
+  }
+}
+
+/* Screenshot Content Layer (Placed inside the bezel window) */
+.device-screen-container {
+  position: absolute;
+  left: 5.3224%;
+  top: 2.5012%;
+  width: 89.2528%;
+  height: 94.8974%;
+  border-radius: 44px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .device-screen-container {
+    border-radius: 36px;
+  }
+}
+
+.device-screen-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Bezel & Dynamic Island Glass Overlay */
+.device-frame-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  display: block;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Soft pulse animation */
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 3s infinite ease-in-out;
+}

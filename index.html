@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary Meta Tags -->
+  <title>P2C Speak — Luyện IELTS Speaking AI & Đồng Bộ Google Sheet</title>
+  <meta name="title" content="P2C Speak — Luyện IELTS Speaking AI & Đồng Bộ Google Sheet">
+  <meta name="description" content="Ứng dụng luyện thi IELTS Speaking thông minh trên App Store, tự động đồng bộ kho đề thi từ Google Sheets cá nhân, luyện phản xạ lật thẻ 3D, nghe phát âm song ngữ US/UK đa tốc độ và bóc tách cụm Idioms Band 8.0+.">
+  <meta name="keywords" content="IELTS Speaking, P2C Speak, Luyện nói IELTS, Google Sheet IELTS, Shadowing English, US UK Accent, App Store IELTS, AI English Trainer">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2a67f4',
+              600: '#1d53d8',
+              700: '#1e40af',
+            },
+            accent: {
+              50: '#ecfdf5',
+              500: '#10b981',
+              600: '#059669',
+            }
+          },
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Be Vietnam Pro (Tối ưu dấu Tiếng Việt 100%) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-700">
+
+  <!-- Minimal Sticky Header (Habitify Style with Liquid Glass Blur) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/75 backdrop-blur-xl border-b border-slate-100/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-blue-500 flex items-center justify-center text-white font-heading font-black text-xl shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform border border-white/20">
+          P2C
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-heading font-extrabold text-xl tracking-tight text-slate-900">P2C Speak</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase bg-blue-50 text-blue-600 rounded-full border border-blue-100/80">iOS App</span>
+          </div>
+          <p class="text-[11px] text-slate-400 font-medium hidden sm:block">IELTS Speaking Trainer</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#routine" class="hover:text-blue-600 transition-colors">Lộ Trình Học</a>
+        <a href="#showcase" class="hover:text-blue-600 transition-colors">Kho Màn Hình</a>
+        <a href="#features" class="hover:text-blue-600 transition-colors">Tính Năng</a>
+        <a href="#comparison" class="hover:text-blue-600 transition-colors">Nâng Band 8.5</a>
+        <a href="javascript:void(0)" onclick="openPrivacyModal()" class="hover:text-blue-600 transition-colors flex items-center gap-1.5 text-slate-500">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+          <span>Privacy Policy</span>
+        </a>
+      </nav>
+
+      <!-- Header Action CTA -->
+      <div class="flex items-center gap-3">
+        <a href="./privacy.html" class="hidden lg:inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors px-3 py-2">
+          Store Compliance
+        </a>
+        <a href="https://apps.apple.com/app/id6745837408" target="_blank" rel="noopener noreferrer" class="btn-liquid-primary px-5 py-2.5 rounded-full font-heading font-semibold text-sm flex items-center gap-2">
+          <i data-lucide="apple" class="w-4 h-4"></i>
+          <span>Tải Trên App Store</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ambient Light Background Accents -->
+  <div class="relative overflow-hidden pt-28">
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] ambient-glow-blue pointer-events-none rounded-full blur-3xl -z-10"></div>
+    <div class="absolute top-96 right-10 w-[500px] h-[500px] ambient-glow-green pointer-events-none rounded-full blur-3xl -z-10"></div>
+
+    <!-- 1. Hero Section (Habitify Style: Clean Headline + Real App Store Highlight + Photoreal Phone Frame) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 lg:pt-16 lg:pb-28">
+      
+      <!-- Top Badge -->
+      <div class="flex justify-center mb-6">
+        <div class="pill-liquid-glass inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full">
+          <span class="flex h-2 w-2 rounded-full bg-blue-600 animate-soft-pulse"></span>
+          <span class="text-xs font-semibold text-slate-700">📱 Đã Có Mặt Chính Thức Trên Apple App Store</span>
+        </div>
+      </div>
+
+      <!-- Main Headline & Subtitle -->
+      <div class="text-center max-w-4xl mx-auto">
+        <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.18]">
+          Luyện IELTS Speaking Chuẩn Bản Xứ, <br class="hidden sm:inline">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500">Bắt Đầu Từ Chính Google Sheet</span> Của Bạn.
+        </h1>
+        <p class="mt-6 text-lg sm:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl mx-auto">
+          Biến mọi bảng tính câu hỏi thành phòng luyện phản xạ thông minh. Nghe phát âm song ngữ US/UK, luyện Shadowing đa tốc độ và bứt phá Band 8.0+ từ vựng trong từng câu trả lời.
+        </p>
+
+        <!-- Liquid Glass CTA Buttons Group (Real App Store Link) -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          
+          <!-- Real App Store Download Button -->
+          <a href="https://apps.apple.com/app/id6745837408" target="_blank" rel="noopener noreferrer" class="btn-liquid-primary flex items-center gap-3 px-7 py-3.5 rounded-2xl group">
+            <svg class="w-6 h-6 fill-current text-white group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
+              <path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M15.97,4.88C16.63,4.08 17.08,2.97 16.96,1.85C15.98,1.89 14.8,2.5 14.14,3.28C13.55,3.96 13.04,5.08 13.18,6.18C14.27,6.27 15.35,5.65 15.97,4.88Z"/>
+            </svg>
+            <div class="text-left">
+              <div class="text-[10px] text-blue-100 font-medium leading-none uppercase">Download on the</div>
+              <div class="text-base font-bold font-heading leading-tight text-white">Apple App Store</div>
+            </div>
+          </a>
+
+          <!-- Web Explore Button (Liquid Glass) -->
+          <a href="#showcase" class="btn-liquid-glass px-6 py-3.5 rounded-2xl font-heading font-semibold text-sm flex items-center gap-2">
+            <span>Khám Phá Các Màn Hình</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Real Product Highlights Strip (Thay thế dữ liệu ảo bằng thông số kỹ thuật thực) -->
+        <div class="mt-12 pt-8 border-t border-slate-100 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-slate-600">
+          
+          <!-- App Store Platform -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center text-slate-800">
+              <i data-lucide="apple" class="w-5 h-5"></i>
+            </div>
+            <div class="text-left">
+              <div class="text-xs font-bold font-heading text-slate-900">Apple App Store</div>
+              <div class="text-xs text-slate-500">Tương thích iPhone & iPad</div>
+            </div>
+          </div>
+
+          <div class="hidden sm:block w-px h-8 bg-slate-200"></div>
+
+          <!-- Free Download -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center text-emerald-600">
+              <i data-lucide="download-cloud" class="w-5 h-5"></i>
+            </div>
+            <div class="text-left">
+              <div class="text-xs font-bold font-heading text-slate-900">Cài Đặt Miễn Phí</div>
+              <div class="text-xs text-slate-500">Không quảng cáo gián đoạn</div>
+            </div>
+          </div>
+
+          <div class="hidden sm:block w-px h-8 bg-slate-200"></div>
+
+          <!-- Google Sheet Sync -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
+              <i data-lucide="sheet" class="w-5 h-5"></i>
+            </div>
+            <div class="text-left">
+              <div class="text-xs font-bold font-heading text-slate-900">Google Sheet Sync</div>
+              <div class="text-xs text-slate-500">Tùy biến câu hỏi cá nhân</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Hero Photoreal Device Mockup Showcase (Using mockup.png frame + screenshots/05.png) -->
+      <div class="mt-16 max-w-4xl mx-auto relative flex justify-center items-center">
+        
+        <!-- Floating Feature Pill Left (Liquid Glass) -->
+        <div class="hidden lg:flex absolute left-8 top-1/4 liquid-glass-card px-4 py-3 rounded-2xl items-center gap-3 z-20 animate-bounce" style="animation-duration: 4s;">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+          </div>
+          <div class="text-left">
+            <div class="text-xs font-bold font-heading text-slate-900">Đồng Bộ 1-Click</div>
+            <div class="text-[11px] text-slate-500">Tự động nhận diện Google Sheet</div>
+          </div>
+        </div>
+
+        <!-- Floating Feature Pill Right (Liquid Glass) -->
+        <div class="hidden lg:flex absolute right-8 top-1/3 liquid-glass-card px-4 py-3 rounded-2xl items-center gap-3 z-20 animate-bounce" style="animation-duration: 5s;">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div class="text-left">
+            <div class="text-xs font-bold font-heading text-slate-900">Band 8.0+ Answers</div>
+            <div class="text-[11px] text-slate-500">Bóc tách Collocations C1/C2</div>
+          </div>
+        </div>
+
+        <!-- The Photoreal iPhone 16 Pro Mockup Frame -->
+        <div class="device-phone-wrapper">
+          <!-- Screenshot Screen Layer -->
+          <div class="device-screen-container">
+            <img src="./screenshots/05.png" alt="P2C Speak Flashcard Speaking Screen" class="device-screen-img">
+          </div>
+          <!-- Photoreal iPhone 16 Pro Bezel Overlay -->
+          <img src="./mockup.png" alt="iPhone 16 Pro Frame" class="device-frame-overlay">
+        </div>
+
+      </div>
+
+    </section>
+  </div>
+
+  <!-- 2. Daily Speaking Routine Section (Habitify "Organize, Execute, Triumph" Concept) -->
+  <section id="routine" class="py-24 bg-slate-50/70 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="pill-liquid-glass inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+          Lộ Trình Tối Giản
+        </div>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+          Luyện Tập Nhẹ Nhàng, Bứt Phá Band Điểm
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600">
+          Chỉ cần 20 phút mỗi ngày theo thói quen 3 bước được thiết kế khoa học để phản xạ tự nhiên mà không cần học vẹt.
+        </p>
+      </div>
+
+      <!-- 3 Columns Routine in Liquid Glass Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Morning Routine -->
+        <div class="liquid-glass-card rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shadow-xs">
+                <i data-lucide="sun" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 bg-amber-50 text-amber-700 text-xs font-bold font-heading rounded-full">Buổi Sáng • 5 Phút</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">1. Khởi Động Đề Mới</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Mở 1 câu hỏi ngẫu nhiên được đồng bộ từ Google Sheet của bạn. Nghe máy đọc giọng bản xứ US 🇺🇸 hoặc UK 🇬🇧 để bắt nhịp ngữ điệu chuẩn.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i>
+            <span class="text-xs font-semibold text-slate-700">Nghe thẩm thấu ngữ điệu 1.0x</span>
+          </div>
+        </div>
+
+        <!-- Noon Routine -->
+        <div class="liquid-glass-card rounded-3xl p-8 flex flex-col justify-between border-blue-200 ring-2 ring-blue-500/10">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-xs">
+                <i data-lucide="zap" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold font-heading rounded-full">Buổi Trưa • 10 Phút</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">2. Shadowing Chậm 0.5x</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Giảm tốc độ đọc xuống 0.5x hoặc 0.8x. Thu âm giọng nói của bạn và lặp lại từng câu để chỉnh khẩu hình, âm cuối và nối âm mượt mà.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 flex items-center gap-3">
+            <i data-lucide="mic" class="w-5 h-5 text-blue-600 flex-shrink-0"></i>
+            <span class="text-xs font-semibold text-blue-900">Ghi âm & căn chỉnh phát âm</span>
+          </div>
+        </div>
+
+        <!-- Night Routine -->
+        <div class="liquid-glass-card rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-xs">
+                <i data-lucide="moon" class="w-6 h-6"></i>
+              </div>
+              <span class="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-bold font-heading rounded-full">Buổi Tối • 5 Phút</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">3. Lật Thẻ Ôn Idioms C1/C2</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Bấm nút "Lật Thẻ" để tra cứu nhanh nghĩa tiếng Việt của các cụm Collocations cao cấp (<em>have a knack for</em>, <em>day in, day out</em>).
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
+            <i data-lucide="sparkles" class="w-5 h-5 text-indigo-600 flex-shrink-0"></i>
+            <span class="text-xs font-semibold text-slate-700">Nạp vốn từ vựng tiêu chí Lexical</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive Screenshot Gallery Showcase (5 Real App Screens in Photoreal Frame) -->
+  <section id="showcase" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="pill-liquid-glass inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+        Thư Viện Giao Diện Thật
+      </div>
+      <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+        Khám Phá Mọi Tính Năng Trong Tầm Tay
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-slate-600">
+        Toàn bộ giao diện thực tế của P2C Speak được tối ưu trải nghiệm học trực quan và tập trung nhất.
+      </p>
+    </div>
+
+    <!-- Gallery Tabs & Device Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left: Interactive Tab Buttons & Feature Explanations (lg:col-span-7) -->
+      <div class="lg:col-span-7 space-y-4">
+        
+        <!-- Tab 1: Google Sheet Sync -->
+        <div class="gallery-tab liquid-glass-card p-6 rounded-3xl cursor-pointer border-blue-500 bg-blue-50/30" data-screen="./screenshots/02.png" onclick="switchScreenshotTab(this, './screenshots/02.png')">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0 font-heading font-bold text-sm shadow-sm">
+              01
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-lg text-slate-900 flex items-center gap-2">
+                <span>Nạp Ngân Hàng Đề Thi Từ Google Sheet</span>
+                <i data-lucide="check" class="w-4 h-4 text-blue-600"></i>
+              </h3>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Chỉ cần dán link bảng tính Google Sheet chứa danh sách câu hỏi. App tự động phân loại chủ đề (Study, Work, Accommodation, Hometown) và tạo flashcard luyện nói.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 15s Reaction Speaking -->
+        <div class="gallery-tab liquid-glass-card p-6 rounded-3xl cursor-pointer hover:border-slate-300" data-screen="./screenshots/04.png" onclick="switchScreenshotTab(this, './screenshots/04.png')">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0 font-heading font-bold text-sm">
+              02
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-lg text-slate-900">
+                Phòng Luyện Nói Phản Xạ 15 Giây
+              </h3>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Mô phỏng áp lực phòng thi thật. Đọc to câu hỏi, bấm nghe Audio Speech và kích hoạt tư duy phản xạ tiếng Anh trực tiếp.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Band 8.0+ Flip Card -->
+        <div class="gallery-tab liquid-glass-card p-6 rounded-3xl cursor-pointer hover:border-slate-300" data-screen="./screenshots/05.png" onclick="switchScreenshotTab(this, './screenshots/05.png')">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0 font-heading font-bold text-sm">
+              03
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-lg text-slate-900">
+                Lật Thẻ Xem Câu Trả Lời Mẫu Band 8.0+
+              </h3>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Mặt sau cung cấp câu trả lời mẫu hoàn chỉnh với cấu trúc ngữ pháp phức đi kèm cách diễn đạt tự nhiên chuẩn phong cách người bản xứ.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: US/UK Voices & Speed Modulation -->
+        <div class="gallery-tab liquid-glass-card p-6 rounded-3xl cursor-pointer hover:border-slate-300" data-screen="./screenshots/06.png" onclick="switchScreenshotTab(this, './screenshots/06.png')">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0 font-heading font-bold text-sm">
+              04
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-lg text-slate-900">
+                Lựa Chọn Giọng Đọc US 🇺🇸 / UK 🇬🇧 & Tùy Biến Tốc Độ
+              </h3>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Dễ dàng chuyển đổi giữa giọng Anh-Mỹ và Anh-Anh cùng các mốc tốc độ 0.5x (sửa phát âm), 1.0x (chuẩn), 2.0x (luyện phản xạ nhanh).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Idioms & Collocations Breakdown -->
+        <div class="gallery-tab liquid-glass-card p-6 rounded-3xl cursor-pointer hover:border-slate-300" data-screen="./screenshots/07.png" onclick="switchScreenshotTab(this, './screenshots/07.png')">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0 font-heading font-bold text-sm">
+              05
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-lg text-slate-900">
+                Bóc Tách Cụm Idioms & Từ Vựng C1/C2 Kèm Nghĩa Tiếng Việt
+              </h3>
+              <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                Giải thích cặn kẽ ý nghĩa của từng cụm từ ăn điểm trong ngữ cảnh câu trả lời để bạn tự tin áp dụng vào bài thi thật.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Photoreal Phone Mockup Displaying Active Screenshot (lg:col-span-5) -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="device-phone-wrapper">
+          <!-- Screenshot Content Container -->
+          <div class="device-screen-container">
+            <img id="gallery-active-img" src="./screenshots/02.png" alt="App Screenshot Preview" class="device-screen-img">
+          </div>
+          <!-- Photoreal iPhone 16 Pro Bezel Overlay -->
+          <img src="./mockup.png" alt="iPhone 16 Pro Bezel Frame" class="device-frame-overlay">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. Innovative Toolkit (Bento Grid 6 Ô Tối Giản trong Liquid Glass) -->
+  <section id="features" class="py-24 bg-slate-50/70 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="pill-liquid-glass inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">
+          Hệ Thống Tính Năng
+        </div>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+          Bộ Công Cụ Đột Phá Cho Người Tự Luyện
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600">
+          Mọi tính năng đều hướng tới mục tiêu tối thượng: giúp bạn nói trôi chảy, đúng trọng tâm và tự tin bứt phá điểm số.
+        </p>
+      </div>
+
+      <!-- 6 Clean Bento Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="liquid-glass-card rounded-3xl p-8">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6 shadow-xs">
+            <i data-lucide="sheet" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Đồng Bộ Google Sheets</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Dán đường link bảng tính đề thi dự đoán của bạn. P2C Speak tự động chuyển đổi thành bộ đề tương tác có phát âm trong tích tắc.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="liquid-glass-card rounded-3xl p-8">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-6 shadow-xs">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Thẻ Lật 3D Phản Xạ</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mặt trước kích thích bạn tự suy nghĩ câu trả lời trong 15s. Bấm lật mặt sau để so sánh ngay với cách diễn đạt Band 8.0+.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="liquid-glass-card rounded-3xl p-8">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6 shadow-xs">
+            <i data-lucide="languages" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Giọng Chuẩn US & UK</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tùy biến lựa chọn chất giọng Anh-Mỹ hoặc Anh-Anh bản xứ với ngữ điệu tự nhiên, chân thực không gây cảm giác máy móc.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="liquid-glass-card rounded-3xl p-8">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6 shadow-xs">
+            <i data-lucide="gauge" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Tùy Biến Tốc Độ 0.5x - 2.0x</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Luyện Shadowing với tốc độ 0.5x để sửa khẩu hình và nối âm, hoặc 2.0x để rèn phản xạ tư duy nhanh nhạy trước giám khảo.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="liquid-glass-card rounded-3xl p-8">
+          <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-6 shadow-xs">
+            <i data-lucide="book-open" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Bóc Tách Cụm Idioms C1/C2</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mỗi câu trả lời mẫu đều được phân tích chi tiết các thành ngữ ăn điểm và giải thích nghĩa tiếng Việt chính xác theo ngữ cảnh.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="liquid-glass-card rounded-3xl p-8">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-6 shadow-xs">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Bảo Mật Quyền Riêng Tư</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            File ghi âm chỉ được xử lý real-time trên thiết bị của bạn, không tải lên hay lưu trữ trái phép trên máy chủ trung gian.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Band Comparison (5.5 vs 8.5) -->
+  <section id="comparison" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="pill-liquid-glass inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+        Bứt Phá Điểm Số
+      </div>
+      <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+        Sự Khác Biệt Khi Luyện Với P2C Speak
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-slate-600">
+        Xem cách P2C Speak nâng cấp câu trả lời của bạn từ Band 5.5 đơn điệu lên Band 8.5 mượt mà và tự nhiên.
+      </p>
+    </div>
+
+    <!-- Topic Selector Tabs -->
+    <div class="flex justify-center gap-3 mb-10 flex-wrap">
+      <button onclick="switchComparison('study', this)" class="comparison-tab btn-liquid-primary px-5 py-2 rounded-full text-sm font-semibold">
+        Chủ đề Học tập (Study)
+      </button>
+      <button onclick="switchComparison('work', this)" class="comparison-tab btn-liquid-glass px-5 py-2 rounded-full text-sm font-semibold">
+        Chủ đề Công việc (Work)
+      </button>
+      <button onclick="switchComparison('hometown', this)" class="comparison-tab btn-liquid-glass px-5 py-2 rounded-full text-sm font-semibold">
+        Chủ đề Quê hương (Hometown)
+      </button>
+    </div>
+
+    <!-- Question Banner -->
+    <div class="max-w-4xl mx-auto mb-8 p-4 rounded-2xl bg-blue-50/60 border border-blue-100 text-center font-heading font-bold text-lg text-blue-950 shadow-xs" id="comparison-question">
+      "What are you studying at university?"
+    </div>
+
+    <!-- Side-by-Side Comparison Cards -->
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- Band 5.5 Card -->
+      <div class="liquid-glass-card rounded-3xl p-8 border-rose-100 bg-rose-50/15 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-xs font-bold text-slate-500 uppercase">Cách trả lời thông thường</span>
+            <span class="px-3 py-1 bg-rose-50 text-rose-700 font-heading font-extrabold text-sm rounded-full border border-rose-100">Band 5.5</span>
+          </div>
+          <p class="text-slate-700 text-base italic leading-relaxed mb-6" id="comparison-55-text">
+            "I study Accounting at university. I learn about numbers every day. Sometimes it is very difficult and stressful, but I like math so it is fine for me."
+          </p>
+        </div>
+        <div class="pt-6 border-t border-rose-100 space-y-2 text-xs text-slate-600">
+          <div class="flex items-center gap-2 text-rose-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+            <span>Từ vựng đơn giản, lặp từ nhiều (study, numbers, math)</span>
+          </div>
+          <div class="flex items-center gap-2 text-rose-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+            <span>Cấu trúc câu ngắn, thiếu liên kết tự nhiên</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Band 8.5 Card -->
+      <div class="liquid-glass-card rounded-3xl p-8 border-emerald-200 bg-emerald-50/15 ring-2 ring-emerald-500/10 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-xs font-bold text-emerald-700 uppercase">✨ Gợi ý từ P2C Speak</span>
+            <span class="px-3 py-1 bg-emerald-50 text-emerald-700 font-heading font-extrabold text-sm rounded-full border border-emerald-200">Band 8.5+</span>
+          </div>
+          <p class="text-slate-900 text-base font-medium leading-relaxed mb-6" id="comparison-85-text">
+            "Well, I'm <strong class="text-blue-600 font-bold">majoring in Accountancy</strong>, so as you can guess, I deal with numbers and figures <strong class="text-emerald-600 font-bold">day in, day out</strong>. It can be overwhelming at times, but I'd like to think that I <strong class="text-purple-600 font-bold">have a knack for</strong> mathematics."
+          </p>
+        </div>
+        <div class="pt-6 border-t border-emerald-100 space-y-2 text-xs text-slate-700">
+          <div class="flex items-center gap-2 text-emerald-700">
+            <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>
+            <span>Sử dụng thành ngữ tự nhiên: <em>"day in, day out", "have a knack for"</em></span>
+          </div>
+          <div class="flex items-center gap-2 text-emerald-700">
+            <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>
+            <span>Ngữ điệu mượt mà, diễn đạt trôi chảy và đầy tự tin</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. Methodology & Core Values Section (Phương Pháp Học Thực Chiến) -->
+  <section class="py-24 bg-slate-50/70 border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="pill-liquid-glass inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+          Phương Pháp Độc Quyền
+        </div>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+          Luyện Nói Tự Nhiên & Khoa Học
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600">
+          Không học vẹt câu mẫu sáo rỗng, P2C Speak xây dựng phản xạ từ chính ngân hàng câu hỏi tùy biến của bạn.
+        </p>
+      </div>
+
+      <!-- 3 Value Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Pillar 1 -->
+        <div class="liquid-glass-card rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6 shadow-xs">
+              <i data-lucide="sliders" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Tùy Biến Đề Thi Không Giới Hạn</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Bạn có toàn quyền thêm, bớt hoặc cập nhật bộ đề dự đoán mới nhất vào file Google Sheet cá nhân. App sẽ ngay lập tức đồng bộ mà không cần cài đặt lại.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-blue-600">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Linh hoạt theo nhu cầu cá nhân</span>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="liquid-glass-card rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6 shadow-xs">
+              <i data-lucide="repeat" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Rèn Luyện Ngắt Quãng & Shadowing</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Kỹ thuật lặp lại ngắt quãng (Spaced Repetition) kết hợp tính năng nghe chậm 0.5x giúp cơ miệng làm quen với các âm đuôi và ngữ điệu tự nhiên của người bản xứ.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-emerald-600">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Chuẩn hóa phát âm từng âm tiết</span>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="liquid-glass-card rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-6 shadow-xs">
+              <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-2">Bảo Mật Tuyệt Đối Trên Thiết Bị</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Mọi dữ liệu luyện nói và giọng thu âm chỉ được xử lý tức thì trên máy của bạn, hoàn toàn không thu thập hay lưu trữ trái phép trên bất kỳ server trung gian nào.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-purple-600">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Tuân thủ quy chuẩn Apple Store</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. Final Conversion Section (Real Apple App Store Download & Real Dynamic QR Code) -->
+  <section id="download" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="liquid-glass-card rounded-3xl p-10 sm:p-16 bg-gradient-to-br from-blue-50/80 via-white to-indigo-50/80 border border-blue-200/80 text-slate-900 relative overflow-hidden shadow-xl">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        
+        <!-- Left Content (lg:col-span-8) -->
+        <div class="lg:col-span-8 text-left">
+          <div class="pill-liquid-glass inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
+            ✨ Tải Ngay Trên Apple App Store
+          </div>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight leading-tight">
+            Tải P2C Speak Trên App Store & Nâng Tầm Phản Xạ Speaking
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            Cài đặt hoàn toàn miễn phí trên iPhone và iPad để bắt đầu hành trình tự luyện IELTS Speaking thông minh từ Google Sheet cá nhân của bạn.
+          </p>
+
+          <!-- Real App Store Download Button -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="https://apps.apple.com/app/id6745837408" target="_blank" rel="noopener noreferrer" class="btn-liquid-primary px-7 py-4 rounded-2xl flex items-center gap-3 font-heading font-bold text-sm shadow-lg group">
+              <svg class="w-6 h-6 fill-current text-white group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M15.97,4.88C16.63,4.08 17.08,2.97 16.96,1.85C15.98,1.89 14.8,2.5 14.14,3.28C13.55,3.96 13.04,5.08 13.18,6.18C14.27,6.27 15.35,5.65 15.97,4.88Z"/></svg>
+              <div class="text-left">
+                <div class="text-[10px] text-blue-100 font-medium leading-none uppercase">Download on the</div>
+                <div class="text-base font-bold font-heading leading-tight text-white">Apple App Store</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mt-8 flex items-center gap-6 text-xs text-slate-500">
+            <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Miễn phí cài đặt</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Không chèn quảng cáo</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> ID: 6745837408</span>
+          </div>
+        </div>
+
+        <!-- Right: Real Dynamic QR Code Linking Directly to App Store (id6745837408) -->
+        <div class="lg:col-span-4 flex justify-center">
+          <a href="https://apps.apple.com/app/id6745837408" target="_blank" rel="noopener noreferrer" class="liquid-glass-card p-6 rounded-3xl text-slate-900 text-center max-w-[240px] border border-slate-200/80 block hover:scale-105 transition-transform">
+            <div class="w-40 h-40 mx-auto bg-white rounded-2xl flex items-center justify-center p-2 shadow-xs border border-slate-100 overflow-hidden">
+              <!-- Real Dynamic QR Code -->
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fapps.apple.com%2Fapp%2Fid6745837408&format=svg" alt="Quét mã tải P2C Speak trên App Store" class="w-full h-full object-contain">
+            </div>
+            <div class="mt-3 font-heading font-bold text-xs text-slate-900 flex items-center justify-center gap-1">
+              <i data-lucide="qr-code" class="w-3.5 h-3.5 text-blue-600"></i>
+              <span>Quét để mở App Store</span>
+            </div>
+            <div class="text-[10px] text-slate-500 mt-0.5">Dành cho iPhone & iPad</div>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8. Minimalist Multi-Column Footer (Habitify Style & Store Compliance) -->
+  <footer class="bg-white border-t border-slate-100 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        
+        <!-- Col 1 & 2: Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-heading font-black text-sm shadow-sm border border-white/20">
+              P2C
+            </div>
+            <span class="font-heading font-black text-xl text-slate-900">P2C Speak</span>
+          </div>
+          <p class="text-sm text-slate-500 leading-relaxed max-w-sm">
+            Ứng dụng thông minh biến mọi Google Sheet đề thi IELTS Speaking thành trải nghiệm luyện phản xạ 3D, âm thanh US/UK và nâng tầm từ vựng Band 8.0+.
+          </p>
+          <div class="text-xs text-slate-500 pt-2 flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4 text-blue-600"></i>
+            <span>Liên hệ: <a href="mailto:p2c.ixteam@gmail.com" class="text-slate-900 font-semibold hover:underline">p2c.ixteam@gmail.com</a></span>
+          </div>
+        </div>
+
+        <!-- Col 3: Navigation -->
+        <div>
+          <h4 class="font-heading font-bold text-sm text-slate-900 mb-4">Điều Hướng Nhanh</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li><a href="#" class="hover:text-blue-600 transition-colors">Trang Chủ</a></li>
+            <li><a href="#routine" class="hover:text-blue-600 transition-colors">Lộ Trình Học</a></li>
+            <li><a href="#showcase" class="hover:text-blue-600 transition-colors">Kho Màn Hình</a></li>
+            <li><a href="#features" class="hover:text-blue-600 transition-colors">Tính Năng Cốt Lõi</a></li>
+            <li><a href="#comparison" class="hover:text-blue-600 transition-colors">Nâng Band 8.5</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Store Compliance Links -->
+        <div class="lg:col-span-2">
+          <h4 class="font-heading font-bold text-sm text-slate-900 mb-4">Chính Sách & App Store</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li>
+              <a href="https://apps.apple.com/app/id6745837408" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-blue-600 font-medium flex items-center gap-1.5">
+                <i data-lucide="apple" class="w-4 h-4 text-slate-800"></i>
+                <span>Tải App Trên App Store (ID: 6745837408)</span>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="openPrivacyModal()" class="text-blue-600 hover:underline font-medium flex items-center gap-1.5">
+                <i data-lucide="shield" class="w-4 h-4"></i>
+                <span>Chính Sách Bảo Mật (Xem In-App Modal)</span>
+              </a>
+            </li>
+            <li>
+              <a href="./privacy.html" class="text-slate-900 hover:text-blue-600 font-medium flex items-center gap-1.5">
+                <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
+                <span>Privacy Policy URL (privacy.html)</span>
+              </a>
+            </li>
+            <li>
+              <a href="./privacy.html#section-5" class="text-slate-500 hover:text-slate-800 text-xs">
+                Data Deletion Instructions (Yêu cầu xóa dữ liệu)
+              </a>
+            </li>
+          </ul>
+          <div class="mt-4 p-3 rounded-2xl bg-slate-50/80 border border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+            🛡️ <strong>Cam kết bảo mật:</strong> P2C Speak tuân thủ nghiêm ngặt các quy định về quyền riêng tư và dữ liệu người dùng của Apple App Store.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>© 2026 <strong>P2C Speak</strong>. Phát triển bởi P2C IXTeam. Mọi quyền được bảo lưu.</div>
+        <div>Thiết kế tối giản Liquid Glass tối ưu chạy trực tiếp trên GitHub Pages & App Store ❤️</div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- In-Page Privacy Policy Modal -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="liquid-glass-card bg-white/95 max-w-2xl w-full rounded-3xl p-6 sm:p-8 max-h-[85vh] overflow-y-auto shadow-2xl relative border border-slate-200/80">
+      
+      <button onclick="closePrivacyModal()" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="pill-liquid-glass inline-flex items-center gap-2 px-3 py-1 rounded-full text-blue-700 text-xs font-bold mb-4">
+        🛡️ Apple App Store Compliant
+      </div>
+
+      <h3 class="font-heading font-bold text-2xl text-slate-900 mb-2">Chính Sách Bảo Mật (Privacy Policy)</h3>
+      <p class="text-xs text-slate-400 mb-6">P2C Speak IELTS • App ID: 6745837408 • Cập nhật ngày 28/08/2026</p>
+
+      <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+        <p>
+          Chào mừng bạn đến với <strong>P2C Speak</strong>. Chúng tôi tôn trọng quyền riêng tư của bạn và cam kết bảo vệ dữ liệu cá nhân khi bạn sử dụng ứng dụng di động trên iOS (Apple App Store).
+        </p>
+
+        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100 space-y-2">
+          <h4 class="font-heading font-bold text-slate-900 text-sm">Dữ Liệu Chúng Tôi Thu Thập & Xử Lý:</h4>
+          <ul class="list-disc pl-5 space-y-1 text-xs">
+            <li><strong>Thông tin tài khoản:</strong> Tên hiển thị và địa chỉ email khi đăng nhập qua Google Sign-In nhằm lưu trữ tiến độ học cá nhân.</li>
+            <li><strong>Đường dẫn Google Sheet:</strong> Ứng dụng chỉ đọc các bảng tính Google Sheets do bạn chủ động liên kết. Chúng tôi không truy cập vào bất kỳ tệp tin nào khác trong Google Drive của bạn.</li>
+            <li><strong>Dữ liệu Giọng nói & Microphone:</strong> Dữ liệu âm thanh được xử lý theo thời gian thực (real-time) để nhận diện phát âm và hoàn toàn không bị lưu trữ trái phép hay chia sẻ cho bất kỳ bên thứ ba nào.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-100 space-y-2">
+          <h4 class="font-heading font-bold text-slate-900 text-sm">Quyền Yêu Cầu Xóa Dữ Liệu:</h4>
+          <p class="text-xs">
+            Bạn có toàn quyền yêu cầu xóa vĩnh viễn tài khoản và mọi dữ liệu liên quan bất kỳ lúc nào bằng cách gửi email đến: <strong class="text-blue-600">p2c.ixteam@gmail.com</strong> với tiêu đề "Yêu cầu xóa dữ liệu P2C Speak".
+          </p>
+        </div>
+
+        <div class="pt-4 flex items-center justify-between gap-4">
+          <a href="./privacy.html" class="text-blue-600 font-semibold text-xs hover:underline flex items-center gap-1">
+            <span>Mở trang Privacy Policy độc lập (privacy.html)</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+          <button onclick="closePrivacyModal()" class="btn-liquid-primary px-5 py-2 rounded-xl font-heading font-semibold text-xs">
+            Đóng
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lucide Script Initialization -->
+  <script>
+    lucide.createIcons();
+  </script>
+
+  <!-- Application Logic JS -->
+  <script src="./app.js"></script>
+</body>
+</html>
